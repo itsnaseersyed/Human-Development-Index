@@ -3,11 +3,10 @@ HOW TO UPLOAD FILES TO GITHUB (Easiest Method for Beginners)
 These instructions use the "GitHub Desktop" app, which is the easiest, most visual way to upload files without needing to type any complicated terminal commands!
 
 ========================================
-STEP 1: ACCEPT INVITE & DOWNLOAD PROJECT
+STEP 1: DOWNLOAD THE PROJECT TO YOUR PC
 ========================================
-1. First, check your email! You should have a GitHub invitation to collaborate on this project. Click the link in the email to accept it.
-2. Download and install "GitHub Desktop" (https://desktop.github.com/). It's free and made by GitHub.
-3. Open GitHub Desktop and log in with your GitHub account.
+1. Download and install "GitHub Desktop" (https://desktop.github.com/). It's free and made by GitHub.
+2. Open GitHub Desktop and log in with your GitHub account.
 4. Click on "File" in the top menu, then click "Clone Repository".
 5. Click on the "URL" tab in the window that pops up.
 6. Paste the URL of the repository (https://github.com/itsnaseersyed/Human-Development-Index.git).
