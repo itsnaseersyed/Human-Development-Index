@@ -18,6 +18,15 @@
 
                 <form id="predictForm" action="{{ url_for('predict') }}" method="POST" class="needs-validation mt-2" novalidate>
                     
+                    <div class="mb-4">
+                        <label for="country_select" class="form-label fw-bold text-primary"><i class="fa-solid fa-earth-americas me-2"></i>Autofill with Real Country Data (Optional)</label>
+                        <select class="form-select" id="country_select">
+                            <option value="">Custom / Manual Entry</option>
+                            <!-- Options populated by JS -->
+                        </select>
+                        <div class="form-text small">Select a country to load its most recent historical data, or leave as custom to enter your own.</div>
+                    </div>
+
                     <div class="row g-4 mb-4">
                         <!-- Life Expectancy -->
                         <div class="col-md-6">
@@ -57,4 +66,46 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const countrySelect = document.getElementById('country_select');
+    let countryData = {};
+
+    // Fetch the country data JSON
+    fetch("{{ url_for('static', filename='data/country_data.json') }}")
+        .then(response => response.json())
+        .then(data => {
+            countryData = data;
+            
+            // Populate the dropdown alphabetically
+            const countries = Object.keys(countryData).sort();
+            countries.forEach(country => {
+                const option = document.createElement('option');
+                option.value = country;
+                option.textContent = country;
+                countrySelect.appendChild(option);
+            });
+        })
+        .catch(error => console.error('Error loading country data:', error));
+
+    // Handle dropdown change event
+    countrySelect.addEventListener('change', function() {
+        const selectedCountry = this.value;
+        if (selectedCountry && countryData[selectedCountry]) {
+            const data = countryData[selectedCountry];
+            document.getElementById('life_expectancy').value = data.life_expectancy;
+            document.getElementById('expec_yr_school').value = data.expec_yr_school;
+            document.getElementById('mean_yr_school').value = data.mean_yr_school;
+            document.getElementById('gross_inc_percap').value = data.gross_inc_percap;
+        } else {
+            // Clear fields if "Custom" is selected
+            document.getElementById('life_expectancy').value = '';
+            document.getElementById('expec_yr_school').value = '';
+            document.getElementById('mean_yr_school').value = '';
+            document.getElementById('gross_inc_percap').value = '';
+        }
+    });
+});
+</script>
 {% endblock %}
