@@ -136,8 +136,8 @@ This repository is pre-configured for PaaS deployments via the included `Procfil
 
 | Name | Role | Email |
 |---|---|---|
+| **Syed Naseer (Team Lead)** | Machine Learning Engineer | itsnaseersyed@gmail.com |
 | **Sai Archana Bokkasam** | Machine Learning Engineer | bokkasamarchana27@gmail.com |
-| **Syed Naseer** | Machine Learning Engineer | itsnaseersyed@gmail.com |
 | **Koneti Rupesh** | Machine Learning Engineer | k.rocklee3230@gmail.com |
 | **Irfan Khan** | Machine Learning Engineer | pikhan552@gmail.com |
 | **Yengala Manjula** | Machine Learning Engineer | ymanjula2904@gmail.com |
